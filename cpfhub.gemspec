@@ -1,27 +1,30 @@
+# frozen_string_literal: true
+
+require_relative "lib/cpfhub/version"
+
 Gem::Specification.new do |spec|
   spec.name          = "cpfhub"
-  spec.version       = "1.0.0"
+  spec.version       = CPFHub::VERSION
   spec.authors       = ["CPFHub.io"]
-  spec.email         = ["contact@cpfhub.io"]
+  spec.email         = ["suporte@cpfhub.io"]
 
-  spec.summary       = "Official Ruby SDK for CPFHub.io — Brazilian CPF lookup API."
-  spec.description   = "Official Ruby SDK for CPFHub.io — Brazilian CPF lookup API. Get name, gender and date of birth from any CPF in ~300ms. Full LGPD compliance. Supports Rails, Sidekiq and plain Ruby."
-  spec.homepage      = "https://cpfhub.io"
+  spec.summary       = "Official Ruby SDK for the CPFHub.io Brazilian CPF API."
+  spec.description   = "Brazilian CPF lookup (name, gender, birth date) and real-time Receita Federal check " \
+                       "(situação cadastral, death year). No runtime dependencies."
+  spec.homepage      = "https://www.cpfhub.io"
   spec.license       = "MIT"
 
   spec.required_ruby_version = ">= 3.0.0"
 
   spec.metadata = {
-    "homepage_uri"    => "https://cpfhub.io",
+    "homepage_uri" => "https://www.cpfhub.io",
     "source_code_uri" => "https://github.com/cpfhub/cpfhub-ruby",
-    "changelog_uri"   => "https://github.com/cpfhub/cpfhub-ruby/blob/main/CHANGELOG.md",
-    "documentation_uri" => "https://cpfhub.io/documentacao",
-    "bug_tracker_uri" => "https://github.com/cpfhub/cpfhub-ruby/issues"
+    "changelog_uri" => "https://github.com/cpfhub/cpfhub-ruby/blob/main/CHANGELOG.md",
+    "documentation_uri" => "https://www.cpfhub.io/documentacao",
+    "bug_tracker_uri" => "https://github.com/cpfhub/cpfhub-ruby/issues",
+    "rubygems_mfa_required" => "true"
   }
 
-  spec.files         = Dir["lib/**/*", "README.md", "LICENSE"]
+  spec.files         = Dir["lib/**/*.rb", "README.md", "CHANGELOG.md", "LICENSE"]
   spec.require_paths = ["lib"]
-
-  spec.add_dependency "faraday", ">= 2.0"
-  spec.add_dependency "faraday-retry", ">= 2.0"
 end
