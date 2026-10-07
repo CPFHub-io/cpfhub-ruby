@@ -1,1 +1,0 @@
-// Simple lookup example for cpfhub-ruby
