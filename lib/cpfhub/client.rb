@@ -37,7 +37,7 @@ module CPFHub
   class Client
     BASE_URL = "https://api.cpfhub.io"
     DEFAULT_TIMEOUT = 30
-    # Receita Federal answers in about 1 s, but it can take longer.
+    # A real-time lookup can take tens of seconds.
     DEFAULT_REALTIME_TIMEOUT = 60
     MAX_BULK_CPFS = 10_000
 
@@ -55,8 +55,13 @@ module CPFHub
       @transport = transport || method(:net_http_transport)
     end
 
+    # Keeps the API key out of logs and error reports.
+    def inspect
+      "#<#{self.class} base_url=#{@base_url.inspect}>"
+    end
+
     # Consulta Simples (GET /cpf/{cpf}): name, gender and birth date.
-    # About 150 ms typical (not an SLA). 1 credit when found; NotFoundError (404) is free.
+    # 1 credit when found; NotFoundError (404) is free.
     def lookup(cpf)
       d = request(:get, "/cpf/#{self.class.normalize_cpf(cpf)}", timeout: @timeout)
       Person.new(cpf: d["cpf"], name: d["name"], name_upper: d["nameUpper"], gender: d["gender"],
@@ -64,7 +69,7 @@ module CPFHub
     end
 
     # Consulta em Tempo Real at Receita Federal (POST /cpf/realtime).
-    # About 1 s typical (not an SLA); default timeout 60 s. 1.5 credits, only on HTTP 200.
+    # Default timeout 60 s. 1.5 credits, only on HTTP 200.
     # Never retried automatically: the POST is not idempotent.
     def lookup_realtime(cpf, birth_date)
       body = { cpf: self.class.normalize_cpf(cpf), birthDate: self.class.normalize_birth_date(birth_date) }
@@ -185,7 +190,7 @@ module CPFHub
 
       parsed = parse_json(resp_body)
       status = status.to_i
-      raise build_error(status, parsed, resp_headers) if status >= 400
+      raise build_error(status, parsed, resp_headers) unless (200..299).cover?(status)
 
       parsed.is_a?(Hash) && parsed.key?("data") ? parsed["data"] : parsed
     end
