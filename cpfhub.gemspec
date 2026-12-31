@@ -18,10 +18,10 @@ Gem::Specification.new do |spec|
 
   spec.metadata = {
     "homepage_uri" => "https://www.cpfhub.io",
-    "source_code_uri" => "https://github.com/cpfhub/cpfhub-ruby",
-    "changelog_uri" => "https://github.com/cpfhub/cpfhub-ruby/blob/main/CHANGELOG.md",
+    "source_code_uri" => "https://github.com/CPFHub-io/cpfhub-ruby",
+    "changelog_uri" => "https://github.com/CPFHub-io/cpfhub-ruby/blob/main/CHANGELOG.md",
     "documentation_uri" => "https://www.cpfhub.io/documentacao",
-    "bug_tracker_uri" => "https://github.com/cpfhub/cpfhub-ruby/issues",
+    "bug_tracker_uri" => "https://github.com/CPFHub-io/cpfhub-ruby/issues",
     "rubygems_mfa_required" => "true"
   }
 
