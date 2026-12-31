@@ -36,6 +36,15 @@ class CPFHubClientTest < Minitest::Test
     { status: status, body: { "success" => true, "data" => data } }
   end
 
+  def test_redirect_is_an_error
+    c, = client({ status: 302, headers: { "Location" => "https://example.com" } })
+    assert_equal 302, assert_raises(CPFHub::Error) { c.lookup("12345678909") }.status
+  end
+
+  def test_inspect_hides_api_key
+    refute_includes CPFHub.new(api_key: "secret-key").inspect, "secret-key"
+  end
+
   def test_requires_api_key
     assert_raises(ArgumentError) { CPFHub.new(api_key: "") }
   end
