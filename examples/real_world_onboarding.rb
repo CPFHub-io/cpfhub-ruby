@@ -5,7 +5,7 @@ require "cpfhub"
 CPFHUB = CPFHub.new(api_key: ENV.fetch("CPFHUB_API_KEY"))
 
 def verify(cpf, birth_date)
-  r = CPFHUB.lookup_realtime(cpf, birth_date) # 1.5 credits, only on success; about 1 s typical
+  r = CPFHUB.lookup_realtime(cpf, birth_date) # 1.5 credits, only on success
   # Decide on situation. death_year nil is NOT proof of life.
   { approved: r.regular?, situation: r.situation, name: r.name }
 rescue CPFHub::UnprocessableEntityError
