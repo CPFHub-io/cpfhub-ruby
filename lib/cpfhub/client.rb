@@ -111,7 +111,7 @@ module CPFHub
     end
 
     # Polls bulk_status until the job is done or failed.
-    def bulk_wait(job_id, interval: 2, max_wait: 600)
+    def bulk_wait(job_id, interval: 5, max_wait: 600)
       deadline = monotonic + max_wait
       loop do
         status = bulk_status(job_id)
